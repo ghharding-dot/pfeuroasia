@@ -1,0 +1,14 @@
+.section { background: #faf9f5; color: #202b29; padding: clamp(2.5rem,5vw,5rem) 0; }
+.section h1, .section h2, .section h3 { font-family: var(--serif), Georgia, serif; font-weight: 400; line-height: 1.12; }
+.section h1 { font-size: clamp(2.7rem,6vw,5rem); margin: .4em 0; }
+.section h2 { font-size: clamp(1.9rem,3vw,3rem); margin: .5em 0; }
+.section h3 { font-size: 1.55rem; margin: .6em 0; }
+.section p, .section li { line-height: 1.65; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1.15rem; margin: 1.5rem 0; }
+.card { display: flex; flex-direction: column; padding: 1.5rem; background: white; border: 1px solid #d5c9b3; border-top: 3px solid #927344; }
+.card a { margin-top: auto; padding-top: 1rem; }
+.section a { text-decoration: underline; text-underline-offset: .2em; }
+.section a:hover { color: #755724; }
+.body { max-width: 55rem; }
+.body section { margin-top: 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 1.2rem 0; }

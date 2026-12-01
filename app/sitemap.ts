@@ -1,3 +1,4 @@
+import destinations from "./markets/malaysia/relocation/destinations.json";
 import type { MetadataRoute } from "next";
 import {
   languageAlternates,
@@ -42,6 +43,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ),
       },
     }));
+
+  for (const { slug } of destinations) {
+    routes.push({ url: absoluteUrl("/markets/malaysia/relocation/" + slug), changeFrequency: "monthly" });
+  }
 
   routes.push({ url: absoluteUrl("/start"), changeFrequency: "monthly", priority: 0.8 });
 

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "forest-city",
+    "name": "Forest City",
+    "setting": "Johor waterfront",
+    "intro": "Compare an island apartment with a home on the golf estate, and explore the special financial zone route to Malaysia My Second Home.",
+    "route": "Forest City has a renewable ten-year MM2H category. The required bank deposit is US$65,000 for a main applicant aged 21–49 and US$32,000 from age 50. Budget separately for the compulsory Forest City home purchase after approval. Johor sets the applicable property floor.",
+    "visit": "See an island apartment and a golf villa on the same day. Test the trip to groceries and medical care from each front door. If Singapore is part of your routine, try the border journey at the time you would usually travel.",
+    "homes": [
+      ["Y220 island apartment", "A two-bedroom, two-bathroom layout of about 82–84 m². Ask for the exact tower, orientation and monthly service charge."],
+      ["V160 golf villa", "A three-bedroom layout of about 271 m². Compare garden maintenance, estate charges and travel time to the island."]
+    ],
+    "check": "Before reserving, ask a licensed MM2H operator to confirm the unit and seller qualify. Request an itemised price covering the home, deposit, fees and annual ownership costs.",
+    "sources": [["Ministry of Tourism, Arts and Culture · Forest City terms","https://www.mm2h.gov.my/category/sez"],["Forest City · apartment and villa floor plans","https://forestcity.com.my/en/products"]]
+  },
+  {
+    "slug": "penang",
+    "name": "Penang",
+    "setting": "George Town and the north coast",
+    "intro": "Start with the streets of George Town, then follow the coast to Tanjung Tokong and Tanjung Bungah to see where you would feel at home.",
+    "route": "Penang buyers can explore the national Silver, Gold and Platinum MM2H categories. Silver starts at age 25, with a US$150,000 fixed deposit, a five-year renewable term and a federal residential purchase minimum of RM600,000. Ask a Penang solicitor to confirm the threshold and consent for the exact property.",
+    "visit": "Spend one morning around Gurney Drive and another in Tanjung Bungah. Walk to the shops, try the journey to your preferred hospital and, if relevant, visit a school at collection time. For a parent living nearby, check lift access and the walk between homes.",
+    "homes": [
+      ["18 East at Andaman, Seri Tanjung Pinang", "The project factsheet includes a one-bedroom layout from 877 sq ft. It offers a concrete starting point for comparing apartment sizes in a seafront development."],
+      ["George Town heritage house", "A contrasting search brief for buyers who prefer street-level living. View the stairs, parking and outside space, and have a local solicitor check the title and any conservation controls."]
+    ],
+    "check": "An exploratory rental can help you choose an area. An MM2H application still has a residential purchase condition. Ask for a written breakdown of service charges, sinking-fund contributions and purchase costs before making an offer.",
+    "sources": [["Ministry of Tourism, Arts and Culture · MM2H categories","https://www.mm2h.gov.my/category/overview"],["Relocate to Penang · local buying guide","https://www.relocatetopenang.com/purchasingpropertyasaforeignerinpenangisland"],["Penang Property Angel · personalised tour","https://www.relocatetopenang.com/pgpapersonalisedtour"],["Knight Frank · 18 East at Andaman factsheet","https://content.knightfrank.com/resources/knightfrank.com.sg/investment/overseas-property/18-east-at-andaman---fact-sheet.pdf"]]
+  },
+  {
+    "slug": "kuala-lumpur",
+    "name": "Kuala Lumpur",
+    "setting": "KLCC and Mont Kiara",
+    "intro": "Choose between a city-centre base and a neighbourhood apartment. A viewing day in KL is most revealing when you try the weekday journey from each home.",
+    "route": "Explore national MM2H for a home in the capital. Silver, Gold and Platinum have renewable terms of five, fifteen and twenty years respectively. Their fixed deposits are US$150,000, US$500,000 and US$1 million. Federal purchase minimums are RM600,000, RM1 million and RM2 million. Check the local acquisition rules and title for the unit you select.",
+    "visit": "Start near KLCC and walk from a prospective home to public transport and everyday shops. In Mont Kiara, test the school or office journey in traffic. Ask about visitor parking, lift waiting times and the cost of running air conditioning while you are away.",
+    "homes": [
+      ["Arcoris Residences, Mont Kiara", "UEM Sunrise describes layouts from studios to three-bedroom homes in an integrated development. Ask for residential-unit particulars, floor plans and current service charges."],
+      ["Armani Hallson KLCC, Jalan Ampang", "PF EuroAsia’s development profile covers SOHO and SOVO layouts. Treat this as a city property comparison. Obtain written confirmation of residential eligibility before counting a unit towards MM2H."]
+    ],
+    "check": "Give the adviser your preferred area, household size and budget. Ask for the actual unit title, a current quotation and the costs payable at completion. For a development under construction, check the handover date against the programme purchase timetable.",
+    "sources": [["Ministry of Tourism, Arts and Culture · MM2H categories","https://www.mm2h.gov.my/category/overview"],["UEM Sunrise · Arcoris Residences","https://www.uemsunrise.com/property/region/greater-kuala-lumpur/project/arcoris-residences"],["PF EuroAsia · Armani Hallson KLCC","/malaysia-property-developments/armani-hallson-klcc"]]
+  }
+]

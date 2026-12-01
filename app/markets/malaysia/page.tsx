@@ -1,3 +1,5 @@
+import destinations from "./relocation/destinations.json";
+import relocationStyles from "./relocation/Relocation.module.css";
 import Image from "next/image";
 import { MalaysiaPropertyGuideDownload } from "../../components/MalaysiaPropertyGuideDownload";
 import Link from "next/link";
@@ -109,6 +111,15 @@ export default async function MalaysiaPage() {
       </div>
     </section>
 
+    <section id="relocation" className={relocationStyles.section}><div className="site-shell">
+      <p className="eyebrow">Malaysia My Second Home</p>
+      <h2>Where would you live in Malaysia?</h2>
+      <p>Explore three places to put down roots, with MM2H information, homes to compare and a guide to your first visit.</p>
+      <div className={relocationStyles.grid}>{destinations.map(item =>
+        <article className={relocationStyles.card} key={item.slug}><p className="eyebrow">{item.setting}</p><h3>{item.name}</h3>
+          <p>{item.intro}</p><Link href={"/markets/malaysia/relocation/" + item.slug}>Explore {item.name}</Link>
+        </article>)}</div>
+    </div></section>
     <section className="market-landing-intro section-pad"><div className="site-shell narrow-grid"><p className="eyebrow">Spain made closer</p><div><h2>Local representation across borders.</h2><p>For clients based in Malaysia, we provide an accountable presence in Spain—qualifying opportunities, arranging focused visits, coordinating advisers and representing the client through the commercial process.</p></div></div></section>
 
     <MalaysiaPropertyGuideDownload />

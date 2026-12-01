@@ -243,6 +243,7 @@ type EnquiryFlowProps = {
   interest?: EnquiryInterest;
   journey?: EnquiryJourney;
   initialAsiaJurisdiction?: string;
+  relocationDestination?: string;
   requestingGuide?: boolean;
   propertyContext?: {
     id: string;
@@ -276,6 +277,7 @@ export function EnquiryFlow({
   interest,
   journey = "spain",
   initialAsiaJurisdiction,
+  relocationDestination,
   requestingGuide = false,
   propertyContext,
 }: EnquiryFlowProps) {
@@ -290,7 +292,7 @@ export function EnquiryFlow({
   const isFairmontLaHaciendaReferral = referralPartner?.code === "FHL";
   const isGuidedFlow = Boolean(
     preset ||
-    (isAsia && requestingGuide) ||
+    (isAsia && (requestingGuide || relocationDestination)) ||
     isAimsReferral ||
     isBrembergReferral ||
     isAzureanReferral ||
@@ -302,7 +304,7 @@ export function EnquiryFlow({
   const initialGoal = preset?.enquiryType || (
     isBrembergReferral
       ? "sweden-property"
-      : (requestingGuide || isAimsReferral)
+      : (requestingGuide || relocationDestination || isAimsReferral)
         ? "asia-residency-company"
         : (referralPartner || propertyContext)
           ? (isAsia ? "asia-property" : "buy")
@@ -352,7 +354,9 @@ export function EnquiryFlow({
                 ? `I would like to receive detailed company and residency information for ${initialAsiaJurisdiction}.`
                 : "I would like to receive the detailed Asian company and residency comparison guide.",
             }
-          : initialDetails,
+          : relocationDestination
+            ? { ...initialDetails, location: relocationDestination, message: `I would like to discuss MM2H relocation and property options in ${relocationDestination}.` }
+            : initialDetails,
   );
   const partner = goal === "sweden-property" ? getPartnerReferral("bremberg") : referralPartner;
   const [submitted, setSubmitted] = useState(false);

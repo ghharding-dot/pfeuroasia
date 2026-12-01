@@ -1,3 +1,4 @@
+import destinations from "../../markets/malaysia/relocation/destinations.json";
 import { EnquiryFlow } from "../../components/EnquiryFlow";
 import { Header } from "../../components/Header";
 import { createMetadata } from "../../lib/seo";
@@ -8,6 +9,7 @@ type AsiaEnquirePageProps = {
   searchParams: Promise<{
     partner?: string | string[];
     jurisdiction?: string | string[];
+    relocation?: string;
     guide?: string | string[];
   }>;
 };
@@ -23,6 +25,7 @@ export default async function AsiaEnquirePage({ searchParams }: AsiaEnquirePageP
       <Header enquireHref="/asia-gateway/enquire" enquireLabel="Asia enquiry" />
       <EnquiryFlow
         partnerSlug={partnerSlug}
+        relocationDestination={destinations.find(item => item.slug === params.relocation)?.name}
         journey="asia"
         initialAsiaJurisdiction={jurisdiction}
         requestingGuide={guide === "company-residency"}
