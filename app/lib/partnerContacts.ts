@@ -78,6 +78,14 @@ const PARTNER_CONTACTS: Record<string, PartnerContact> = {
       "08c41323153fb4ace658ece3408a9e6b350a087e42297a3a000a2b9883fd0fb4",
     ],
   },
+  C9S: {
+    code: "C9S",
+    name: "Cloud Nine Spain",
+    loginEmailHashes: [
+      "287407e7244ea69a773ef4014b8c42edbc097ef73674b5bafa46b2e6fc8cc111",
+      "f9a98ac666c4c761fedc06e5c1dd7113237fda23140af3bbf66cd871ed4f8c01",
+    ],
+  },
   LEG: {
     code: "LEG",
     name: "Legal 10 Abogados Marbella",
@@ -121,6 +129,7 @@ export const PROPERTY_LISTING_PARTNERS = [
   PARTNER_CONTACTS.R2H,
   PARTNER_CONTACTS.DEV,
   PARTNER_CONTACTS.BRE,
+  PARTNER_CONTACTS.C9S,
 ] as const;
 
 export const COLLABORATOR_LOGIN_PARTNERS = PROPERTY_LISTING_PARTNERS.filter(
