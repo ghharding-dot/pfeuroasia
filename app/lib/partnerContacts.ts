@@ -82,6 +82,7 @@ const PARTNER_CONTACTS: Record<string, PartnerContact> = {
     code: "C9S",
     name: "Cloud Nine Spain",
     loginEmailHashes: [
+      "278a48dfa744d378df1c4fc198c5e8d708fc3991f5850ef0c6c0191938907de8",
       "287407e7244ea69a773ef4014b8c42edbc097ef73674b5bafa46b2e6fc8cc111",
       "f9a98ac666c4c761fedc06e5c1dd7113237fda23140af3bbf66cd871ed4f8c01",
     ],
