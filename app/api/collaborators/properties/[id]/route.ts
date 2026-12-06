@@ -1,3 +1,4 @@
+import { readDevelopmentPrices } from "../../../../lib/developmentPrices";
 import { WEBSITE_REPLY_TO } from "../../../../lib/emailConfig";
 import { NextResponse } from "next/server";
 import { getCollaboratorSession } from "../../../../lib/collaboratorSession";
@@ -106,9 +107,17 @@ export async function PATCH(
   }
 
   const listingType = normalizePropertyListingType(body.listingType);
-  const priceAmount = normalizePriceAmount(body.priceAmount);
+  const developmentPrices = listingType === "new-development" ? readDevelopmentPrices(body) : undefined;
+  if (developmentPrices === null) {
+    return NextResponse.json({ error: "Each unit starting price must be a positive whole number." }, { status: 400 });
+  }
+  const startingPrices = Object.values(developmentPrices || {});
+  const enteredPrice = normalizePriceAmount(body.priceAmount);
+  const priceAmount = startingPrices.length
+    ? Math.min(enteredPrice ?? Infinity, ...startingPrices)
+    : enteredPrice;
   const priceToAmount = normalizePriceAmount(body.priceToAmount);
-  if (body.priceAmount && !priceAmount) {
+  if (body.priceAmount && !enteredPrice) {
     return NextResponse.json(
       { error: "Enter the listing price as numbers only, for example 8900000." },
       { status: 400 },
@@ -122,10 +131,10 @@ export async function PATCH(
   }
   if (
     listingType === "new-development" &&
-    (!priceAmount || !priceToAmount || priceToAmount < priceAmount)
+    (!priceAmount || (priceToAmount !== undefined && priceToAmount < Math.max(priceAmount, ...startingPrices)))
   ) {
     return NextResponse.json(
-      { error: "New developments require a valid price from and price to, with the maximum price higher than the starting price." },
+      { error: "Enter an overall or unit starting price. An optional maximum must cover every starting price." },
       { status: 400 },
     );
   }
@@ -163,6 +172,7 @@ export async function PATCH(
     salesAgent: clean(body.salesAgent, 180),
     approximateLocation: clean(body.approximateLocation, 180) || existing.approximateLocation || existing.location,
     priceAmount,
+    developmentPrices,
     priceToAmount: listingType === "new-development" ? priceToAmount : undefined,
     priceCurrency: normalizePropertyCurrency(body.priceCurrency),
     price: undefined,

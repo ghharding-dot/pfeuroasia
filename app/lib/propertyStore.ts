@@ -48,6 +48,7 @@ export type VaultProperty = {
   priceTo?: string;
   /** Canonical numeric upper price for new-development ranges. */
   priceToAmount?: number;
+  developmentPrices?: Record<string, number>;
   /** ISO-style base currency code for the canonical listing price. */
   priceCurrency?: PropertyCurrency;
   bedrooms: number;

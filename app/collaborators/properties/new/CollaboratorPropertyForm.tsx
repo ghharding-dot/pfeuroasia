@@ -4,6 +4,7 @@ import { upload } from "@vercel/blob/client";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PropertyVisibilityFields } from "../../../components/PropertyVisibilityFields";
+import { developmentOptions } from "../../../lib/developmentPrices";
 import { DevelopmentAmenitiesPicker } from "../../../components/DevelopmentAmenitiesPicker";
 
 const MAX_IMAGE_SIZE = 20 * 1024 * 1024;
@@ -408,13 +409,13 @@ export function CollaboratorPropertyForm({
           <label><span>Approximate public location</span><input name="approximateLocation" placeholder="La Zagaleta, Benahavís" /></label>
           <label>
             <span>{listingType === "new-development" ? "Price from" : "Listing price"}</span>
-            <input name="priceAmount" type="number" min="0" step="1" inputMode="numeric" placeholder="400000" required={listingType === "new-development"} />
+            <input name="priceAmount" type="number" min="0" step="1" inputMode="numeric" placeholder="400000"  />
             <small>Numbers only. Currency formatting is added automatically.</small>
           </label>
           {listingType === "new-development" && (
             <label>
               <span>Price to</span>
-              <input name="priceToAmount" type="number" min="0" step="1" inputMode="numeric" placeholder="1200000" required />
+              <input name="priceToAmount" type="number" min="0" step="1" inputMode="numeric" placeholder="1200000" />
               <small>Enter the highest current price in the development.</small>
             </label>
           )}
@@ -429,6 +430,19 @@ export function CollaboratorPropertyForm({
               <option value="AED">AED — UAE Dirham</option>
             </select>
           </label>
+          {listingType === "new-development" && (
+            <fieldset>
+              <legend>Starting prices by unit</legend>
+              <p>Enter a price for each available option in the selected currency. Leave other options blank.</p>
+              {developmentOptions.map(option => (
+                <label key={option}>
+                  <span>{option} from</span>
+                  <input name={`from-${option}`} type="number" min="1" step="1" />
+                </label>
+              ))}
+            </fieldset>
+          )}
+
           <label><span>{listingType === "new-development" ? "Bedrooms from" : "Bedrooms"}</span><input name="bedrooms" type="number" min="0" placeholder="1" /></label>
           {listingType === "new-development" && <label><span>Bedrooms to</span><input name="bedroomsTo" type="number" min="0" placeholder="4" /></label>}
           <label><span>{listingType === "new-development" ? "Bathrooms from" : "Bathrooms"}</span><input name="bathrooms" type="number" min="0" placeholder="1" /></label>

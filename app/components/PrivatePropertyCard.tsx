@@ -1,3 +1,4 @@
+import { formatPropertyCurrency } from "../lib/propertyPrice";
 import { BrochureAccessButton } from "./BrochureAccessButton";
 import { imageObjectPosition, propertyTypeLabel, type VaultProperty } from "../lib/propertyStore";
 
@@ -9,6 +10,9 @@ export type PrivatePropertyDisplay = Readonly<
     | "approximateLocation"
     | "price"
     | "priceTo"
+    | "priceCurrency"
+    | "listingType"
+    | "developmentPrices"
     | "title"
     | "bedrooms"
     | "bedroomsTo"
@@ -146,11 +150,22 @@ export function PrivatePropertyCard({
             <h2>{property.title}</h2>
           </div>
           <strong>
+            {property.listingType === "new-development" && property.price && !property.priceTo && "From "}
             {property.priceTo
               ? `${property.price || "Price on application"} – ${property.priceTo}`
               : property.price || "Price on application"}
           </strong>
         </div>
+
+        {detailMode && property.listingType === "new-development" && Object.keys(property.developmentPrices || {}).length > 0 && (
+          <table>
+            <caption>Development starting prices</caption>
+            <thead><tr><th scope="col">Unit option</th><th scope="col">Price from</th></tr></thead>
+            <tbody>{Object.entries(property.developmentPrices || {}).map(([option, amount]) => (
+              <tr key={option}><th scope="row">{option}</th><td>{formatPropertyCurrency(amount, property.priceCurrency || "EUR")}</td></tr>
+            ))}</tbody>
+          </table>
+        )}
 
         {facts.length > 0 && (
           <div className="private-property-facts">
