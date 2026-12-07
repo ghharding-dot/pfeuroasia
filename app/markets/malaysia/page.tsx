@@ -150,6 +150,10 @@ export default async function MalaysiaPage() {
               <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>Johor–Singapore RTS Link · <a href="https://commons.wikimedia.org/wiki/File:Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg" target="_blank" rel="noreferrer">View original bridge photograph (MapStaringEnthusiast, CC0)</a></figcaption>
             </figure>
             <p className="eyebrow" style={{marginTop:"1rem"}}>02 · Singapore connectivity</p>
+            <div style={{marginTop:"0.5rem",padding:"1rem",border:"1px solid #d5c9b3",background:"#faf9f5"}}>
+              <p style={{margin:0,fontWeight:700,fontSize:"1.05rem",color:"#755724"}}>Singapore Changi Airport · approximately one hour by car</p>
+              <p style={{margin:".45rem 0 0",fontSize:".875rem"}}>A major advantage for international travellers: road access via the Second Link, with onward flights worldwide. The drive can be under an hour in favourable conditions; allow extra time for immigration, border queues and traffic.</p>
+            </div>
             <h3>Two road crossings. A new rail link.</h3>
             <p>Forest City is well placed for the Second Link into Tuas, western Singapore. The main Causeway links central Johor Bahru to Woodlands. From Bukit Chagar, the forthcoming RTS Link will connect to Woodlands North and Singapore&apos;s MRT network, with an approximately five-minute train journey across the strait.</p>
             <p><small>Passenger services are targeted for February 2027, subject to safety certification and final approvals. Travel to the station and immigration time are additional.</small></p>
