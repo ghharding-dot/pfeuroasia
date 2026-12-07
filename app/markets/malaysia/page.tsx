@@ -119,9 +119,8 @@ export default async function MalaysiaPage() {
         <div className={relocationStyles.grid}>
           <article className={relocationStyles.card}>
             <figure style={{margin:0}}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/201906_Forest_City_Golf_Hotel%2C_Johor_05.jpg/960px-201906_Forest_City_Golf_Hotel%2C_Johor_05.jpg" alt="Landscaped balconies at Forest City Golf Hotel, Johor" loading="lazy" decoding="async" width={960} height={640} style={{width:"100%",height:"auto",aspectRatio:"3 / 2",objectFit:"cover"}} />
-              <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>Forest City Golf Hotel, 2019 · <a href="https://commons.wikimedia.org/wiki/File:201906_Forest_City_Golf_Hotel,_Johor_05.jpg">Jonashtand</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+              <div role="img" aria-label="Aerial view of the Jack Nicklaus Legacy Course at Forest City Golf Resort, with sweeping fairways, sand bunkers, waterways and surrounding mangroves" style={{width:"100%",aspectRatio:"3 / 2",backgroundColor:"#e9e5d8",backgroundImage:'url("https://fcgolfresort.com/wp-content/uploads/2019/08/DJI_0128-HDR-1024x682-1.jpg"), url("https://photo.golfasian.com/golf-courses/forest-city-legacy/Forest%20City%20Golf%20Resort%2001.jpg")',backgroundSize:"cover",backgroundPosition:"center",backgroundRepeat:"no-repeat"}} />
+              <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>Jack Nicklaus Legacy Course · aerial view of Forest City Golf Resort. Photography: <a href="https://fcgolfresort.com/forest-city-golf-resort-desert-golf-in-malaysias-johor-bahru/" target="_blank" rel="noreferrer">Forest City Golf Resort</a> / <a href="https://www.golfasian.com/golf-courses/malaysia-golf-courses/johor/forest-city-golf-resort-legacy-course/" target="_blank" rel="noreferrer">Golfasian</a>.</figcaption>
             </figure>
             <p className="eyebrow" style={{marginTop:"1rem"}}>01 · Golf &amp; lifestyle</p>
             <h3>36 holes of championship golf</h3>
