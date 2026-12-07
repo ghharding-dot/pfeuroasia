@@ -36,6 +36,11 @@ export function HomePhase2() {
             className={`${phase2Styles.gatewayCard} ${phase2Styles.spainPath}`}
             href="/spain-gateway"
           >
+            <div className={phase2Styles.cardSlides} aria-hidden="true">
+              <div className={`${phase2Styles.cardSlide} ${phase2Styles.spainPuertoBanus}`} />
+              <div className={`${phase2Styles.cardSlide} ${phase2Styles.spainSierraNevada}`} />
+              <div className={`${phase2Styles.cardSlide} ${phase2Styles.spainMadronal}`} />
+            </div>
             <div className={phase2Styles.cardOverlay} />
             <div className={phase2Styles.cardTopline}>
               <span>01</span>
@@ -83,10 +88,10 @@ export function HomePhase2() {
           </Link>
 
           <div className={`${phase2Styles.gatewayCard} ${phase2Styles.asiaPath}`}>
-            <div className={phase2Styles.asiaSlides} aria-hidden="true">
-              <div className={`${phase2Styles.asiaSlide} ${phase2Styles.asiaIsland}`} />
-              <div className={`${phase2Styles.asiaSlide} ${phase2Styles.asiaGolf}`} />
-              <div className={`${phase2Styles.asiaSlide} ${phase2Styles.asiaKualaLumpur}`} />
+            <div className={phase2Styles.cardSlides} aria-hidden="true">
+              <div className={`${phase2Styles.cardSlide} ${phase2Styles.asiaIsland}`} />
+              <div className={`${phase2Styles.cardSlide} ${phase2Styles.asiaGolf}`} />
+              <div className={`${phase2Styles.cardSlide} ${phase2Styles.asiaKualaLumpur}`} />
             </div>
             <div className={phase2Styles.cardOverlay} />
             <div className={phase2Styles.cardTopline}>
