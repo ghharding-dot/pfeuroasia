@@ -111,6 +111,9 @@ export function HomePhase2() {
               <div className={phase2Styles.asiaActions}>
                 <Link href="/asia-gateway">Explore Malaysia &amp; Asia</Link>
                 <Link href="/travel/malaysia">Hotels &amp; Travel</Link>
+                <Link className={phase2Styles.forestCityAction} href="/markets/malaysia/relocation/forest-city">
+                  Forest City &amp; Special Economic Zone Packages
+                </Link>
               </div>
             </div>
           </div>
