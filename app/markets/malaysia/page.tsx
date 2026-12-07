@@ -130,9 +130,25 @@ export default async function MalaysiaPage() {
           </article>
           <article className={relocationStyles.card}>
             <figure style={{margin:0}}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg" alt="Johor Bahru–Singapore RTS Link rail bridge across the Johor Strait" loading="lazy" decoding="async" width={4032} height={2268} style={{width:"100%",height:"auto",aspectRatio:"3 / 2",objectFit:"cover"}} />
-              <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>RTS Link bridge, 2025 · <a href="https://commons.wikimedia.org/wiki/File:Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg">MapStaringEnthusiast (CC0)</a></figcaption>
+              <div role="img" aria-label="Johor Bahru–Singapore RTS Link connecting Bukit Chagar and Woodlands North" style={{position:"relative",width:"100%",aspectRatio:"3 / 2",overflow:"hidden",background:"#e8e4d7"}}>
+                <svg viewBox="0 0 600 400" aria-hidden="true" style={{display:"block",width:"100%",height:"100%"}}>
+                  <rect width="600" height="400" fill="#e9e5d8" />
+                  <path d="M0 130 Q165 120 305 174 T600 158 L600 290 Q450 260 296 274 T0 262Z" fill="#a3c8cc" />
+                  <text x="30" y="46" fontFamily="Georgia, serif" fontSize="27" fill="#233b38">Johor Bahru · Malaysia</text>
+                  <text x="570" y="365" textAnchor="end" fontFamily="Georgia, serif" fontSize="27" fill="#233b38">Woodlands · Singapore</text>
+                  <path d="M130 105 L225 180 L375 230 L470 310" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" />
+                  <path d="M130 105 L225 180 L375 230 L470 310" fill="none" stroke="#927344" strokeWidth="8" strokeLinecap="round" />
+                  <circle cx="130" cy="105" r="13" fill="#233b38" stroke="white" strokeWidth="4" />
+                  <circle cx="470" cy="310" r="13" fill="#233b38" stroke="white" strokeWidth="4" />
+                  <text x="155" y="110" fontSize="19" fill="#233b38">Bukit Chagar</text>
+                  <text x="447" y="316" textAnchor="end" fontSize="19" fill="#233b38">Woodlands North</text>
+                  <rect x="198" y="198" width="204" height="46" rx="8" fill="#233b38" />
+                  <text x="300" y="227" textAnchor="middle" fontSize="21" fill="white">RTS · 5 minutes</text>
+                  <text x="30" y="390" fontSize="12" fill="#536a66">Route schematic · not to scale</text>
+                </svg>
+                <div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage:'url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg/960px-Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg"), url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg/960px-Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg")',backgroundSize:"cover",backgroundPosition:"center",backgroundRepeat:"no-repeat"}} />
+              </div>
+              <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>Johor–Singapore RTS Link · <a href="https://commons.wikimedia.org/wiki/File:Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg" target="_blank" rel="noreferrer">View original bridge photograph (MapStaringEnthusiast, CC0)</a></figcaption>
             </figure>
             <p className="eyebrow" style={{marginTop:"1rem"}}>02 · Singapore connectivity</p>
             <h3>Two road crossings. A new rail link.</h3>
