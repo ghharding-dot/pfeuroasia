@@ -12,6 +12,7 @@ type HeaderProps = {
 };
 
 const tickerItems = [
+  "YTL Hotels opens JW Marriott Hotel Johor Bahru, within reach of Forest City. Could closer ties with Singapore drive further growth in Johor?",
   "F1 PODIUM AT SEPANG, MALAYSIA — 4 October 2026: 1st Max Verstappen (Red Bull Racing) · 2nd Kimi Antonelli (Mercedes) · 3rd Lewis Hamilton (Ferrari) — Bahrain Grand Prix in Malaysia",
   "NEW SWEDISH PARTNER — Bremberg International Estate has joined the PF EuroAsia collaboration group",
   "MALAYSIA TOURISM GROWTH — 10.6 million international visitor arrivals in Q1 2026, up 5.4% year-on-year",

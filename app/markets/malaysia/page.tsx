@@ -162,9 +162,24 @@ export default async function MalaysiaPage() {
           </article>
           <article className="hotel-recommendation-card">
             <div className="hotel-recommendation-image">
-              <Image src="/images/Emerald%20bay%20pkl.jpg" alt="Pangkor Laut Resort and Emerald Bay" fill sizes="(max-width: 620px) 100vw, 33vw" />
+              <Image src="/images/jw-marriott-johor-bahru.webp" alt="JW Marriott Hotel Johor Bahru lobby rendering" fill sizes="(max-width: 620px) 100vw, 33vw" />
               <div className="hotel-recommendation-shade" />
               <div className="hotel-recommendation-number">03</div>
+              <div className="hotel-recommendation-title">
+                <span>Southern Malaysia</span>
+                <h2>JW Marriott Hotel<br />Johor Bahru</h2>
+              </div>
+            </div>
+            <div className="hotel-recommendation-copy">
+              <p>YTL Hotels opened its Johor Bahru hotel on 1 December 2026. Its city-centre location makes a convenient base for visits to Forest City.</p>
+              <a className="text-link light-link" href="https://www.marriott.com/en-us/hotels/jhbjw-jw-marriott-hotel-johor-bahru/overview/" target="_blank" rel="noreferrer">View at Marriott <span>→</span></a>
+            </div>
+          </article>
+          <article className="hotel-recommendation-card">
+            <div className="hotel-recommendation-image">
+              <Image src="/images/Emerald%20bay%20pkl.jpg" alt="Pangkor Laut Resort and Emerald Bay" fill sizes="(max-width: 620px) 100vw, 33vw" />
+              <div className="hotel-recommendation-shade" />
+              <div className="hotel-recommendation-number">04</div>
               <div className="hotel-recommendation-title">
                 <span>Private island retreat</span>
                 <h2>Pangkor Laut<br />Resort</h2>
@@ -179,7 +194,7 @@ export default async function MalaysiaPage() {
             <div className="hotel-recommendation-image">
               <Image src="/images/majestic-hotel-kuala-lumpur.jpg" alt="The Majestic Hotel Kuala Lumpur heritage entrance" fill sizes="(max-width: 620px) 100vw, 50vw" />
               <div className="hotel-recommendation-shade" />
-              <div className="hotel-recommendation-number">04</div>
+              <div className="hotel-recommendation-number">05</div>
               <div className="hotel-recommendation-title">
                 <span>Heritage city stay</span>
                 <h2>The Majestic Hotel<br />Kuala Lumpur</h2>
