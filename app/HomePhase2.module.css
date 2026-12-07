@@ -154,9 +154,55 @@
   --gateway-size: 94% auto;
 }
 
-.asiaPath {
-  --gateway-image: url('/images/asia-network.webp');
-  --gateway-position: center;
+.asiaSlides {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.asiaSlide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: brightness(1.2);
+}
+
+.asiaIsland {
+  background-image: url('/images/Emerald%20bay%20pkl.jpg');
+}
+
+.asiaGolf {
+  background-image: url('/images/forest-city-legacy-course.webp');
+  opacity: 0;
+  animation: asiaGolfSlide 18s linear infinite;
+}
+
+.asiaKualaLumpur {
+  background-image: url('/images/malaysia-travel-pool-skyline.webp');
+  background-position: center 38%;
+  opacity: 0;
+  animation: asiaKualaLumpurSlide 18s linear infinite;
+}
+
+@keyframes asiaGolfSlide {
+  0%, 28%, 73%, 100% { opacity: 0; }
+  33%, 72% { opacity: 1; }
+}
+
+@keyframes asiaKualaLumpurSlide {
+  0%, 61%, 100% { opacity: 0; }
+  67%, 94% { opacity: 1; }
+}
+
+.asiaPath:focus-within .asiaSlide {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asiaSlide { animation: none; }
 }
 
 .cardOverlay {
@@ -174,6 +220,12 @@
   background:
     linear-gradient(0deg, rgba(5, 8, 11, 0.91), rgba(5, 8, 11, 0.14) 80%),
     linear-gradient(90deg, rgba(5, 8, 11, 0.35), transparent 70%);
+}
+
+.asiaPath .cardOverlay {
+  background:
+    linear-gradient(0deg, rgba(5, 8, 11, 0.88), rgba(5, 8, 11, 0.15) 76%),
+    linear-gradient(90deg, rgba(5, 8, 11, 0.38), transparent 70%);
 }
 
 .cardTopline {

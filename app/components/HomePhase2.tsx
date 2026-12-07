@@ -83,22 +83,11 @@ export function HomePhase2() {
           </Link>
 
           <div className={`${phase2Styles.gatewayCard} ${phase2Styles.asiaPath}`}>
-            <div className="pf-malaysia-home-slides" aria-hidden="true">
-              <div className="pf-malaysia-home-slide pf-malaysia-home-island" />
-              <div className="pf-malaysia-home-slide pf-malaysia-home-golf" />
-              <div className="pf-malaysia-home-slide pf-malaysia-home-kl" />
+            <div className={phase2Styles.asiaSlides} aria-hidden="true">
+              <div className={`${phase2Styles.asiaSlide} ${phase2Styles.asiaIsland}`} />
+              <div className={`${phase2Styles.asiaSlide} ${phase2Styles.asiaGolf}`} />
+              <div className={`${phase2Styles.asiaSlide} ${phase2Styles.asiaKualaLumpur}`} />
             </div>
-            <style>{`
-              .pf-malaysia-home-slides { position:absolute; inset:0; z-index:-2; overflow:hidden; background:#0d1214; pointer-events:none; }
-              .pf-malaysia-home-slide { position:absolute; inset:0; background-position:center; background-size:cover; background-repeat:no-repeat; opacity:0; animation:pf-malaysia-home-rotate 18s linear infinite; }
-              .pf-malaysia-home-island { background-image:url('/images/Emerald%20bay%20pkl.jpg'); opacity:1; animation-delay:0s; }
-              .pf-malaysia-home-golf { background-image:url('https://photo.golfasian.com/golf-courses/forest-city-legacy/Forest%20City%20Golf%20Resort%2001.jpg'),url('/images/Emerald%20bay%20pkl.jpg'); animation-delay:6s; }
-              .pf-malaysia-home-kl { background-image:url('/images/kl%20BACK%20GORUND.avif'); animation-delay:12s; }
-              @keyframes pf-malaysia-home-rotate { 0% { opacity:0; } 5.555% { opacity:1; } 33.333% { opacity:1; } 38.889%,100% { opacity:0; } }
-              .pf-malaysia-home-slides:hover .pf-malaysia-home-slide,
-              div:focus-within > .pf-malaysia-home-slides .pf-malaysia-home-slide { animation-play-state:paused; }
-              @media(prefers-reduced-motion:reduce) { .pf-malaysia-home-slide { animation:none; } .pf-malaysia-home-island { opacity:1; } }
-            `}</style>
             <div className={phase2Styles.cardOverlay} />
             <div className={phase2Styles.cardTopline}>
               <span>03</span>
