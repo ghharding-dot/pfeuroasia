@@ -111,6 +111,60 @@ export default async function MalaysiaPage() {
       </div>
     </section>
 
+    <section id="discover-forest-city" className={relocationStyles.section} aria-labelledby="forest-city-heading">
+      <div className="site-shell">
+        <p className="eyebrow">PF EuroAsia · Johor · Malaysia</p>
+        <h2 id="forest-city-heading">Discover Forest City.<br />A new chapter for southern Malaysia.</h2>
+        <p style={{maxWidth:"52rem"}}>International golf, waterfront homes and two gateways to Singapore. With a dedicated Special Financial Zone, the wider Johor–Singapore Special Economic Zone and new international hospitality investment, Forest City deserves a fresh look as a place to live, retire or establish a Malaysian base.</p>
+        <div className={relocationStyles.grid}>
+          <article className={relocationStyles.card}>
+            <figure style={{margin:0}}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/201906_Forest_City_Golf_Hotel%2C_Johor_05.jpg/960px-201906_Forest_City_Golf_Hotel%2C_Johor_05.jpg" alt="Landscaped balconies at Forest City Golf Hotel, Johor" loading="lazy" decoding="async" width={960} height={640} style={{width:"100%",height:"auto",aspectRatio:"3 / 2",objectFit:"cover"}} />
+              <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>Forest City Golf Hotel, 2019 · <a href="https://commons.wikimedia.org/wiki/File:201906_Forest_City_Golf_Hotel,_Johor_05.jpg">Jonashtand</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+            </figure>
+            <p className="eyebrow" style={{marginTop:"1rem"}}>01 · Golf &amp; lifestyle</p>
+            <h3>36 holes of championship golf</h3>
+            <p>Two 18-hole courses: the Jack Nicklaus Legacy and Liang Guokun Classic. Discover the five-star golf hotel, clubhouse, driving range, practice facilities and nearby golf villas, separately from the residential island.</p>
+            <a href="https://forestcity.com.my/en/golf" target="_blank" rel="noreferrer">Explore the courses and official golf photography <span>→</span></a>
+          </article>
+          <article className={relocationStyles.card}>
+            <figure style={{margin:0}}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg" alt="Johor Bahru–Singapore RTS Link rail bridge across the Johor Strait" loading="lazy" decoding="async" width={4032} height={2268} style={{width:"100%",height:"auto",aspectRatio:"3 / 2",objectFit:"cover"}} />
+              <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>RTS Link bridge, 2025 · <a href="https://commons.wikimedia.org/wiki/File:Johor_Bahru-Singapore_RTS_Link_Bridge_2025.jpg">MapStaringEnthusiast (CC0)</a></figcaption>
+            </figure>
+            <p className="eyebrow" style={{marginTop:"1rem"}}>02 · Singapore connectivity</p>
+            <h3>Two road crossings. A new rail link.</h3>
+            <p>Forest City is well placed for the Second Link into Tuas, western Singapore. The main Causeway links central Johor Bahru to Woodlands. From Bukit Chagar, the forthcoming RTS Link will connect to Woodlands North and Singapore&apos;s MRT network, with an approximately five-minute train journey across the strait.</p>
+            <p><small>Passenger services are targeted for February 2027, subject to safety certification and final approvals. Travel to the station and immigration time are additional.</small></p>
+            <a href="https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/10/news-releases/grantors-informed-rts-link-service-targeted-feb-2027.html" target="_blank" rel="noreferrer">RTS Link official update <span>→</span></a>
+          </article>
+          <article className={relocationStyles.card}>
+            <figure style={{margin:0}}>
+              <Image src="/images/jw-marriott-johor-bahru.webp" alt="JW Marriott Hotel Johor Bahru lobby rendering" width={960} height={640} sizes="(max-width: 760px) 100vw, 33vw" style={{width:"100%",height:"auto",aspectRatio:"3 / 2",objectFit:"cover"}} />
+              <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>JW Marriott Johor Bahru · lobby rendering</figcaption>
+            </figure>
+            <p className="eyebrow" style={{marginTop:"1rem"}}>03 · Regional investment</p>
+            <h3>International confidence in Johor</h3>
+            <p>YTL Hotels&apos; JW Marriott Johor Bahru opened in December 2026. Its central location offers an alternative base for a Forest City inspection visit. The Johor–Singapore Special Economic Zone and Forest City Special Financial Zone add to the region&apos;s evolving business and investment proposition.</p>
+            <a href="https://www.marriott.com/en-us/hotels/jhbjw-jw-marriott-hotel-johor-bahru/overview/" target="_blank" rel="noreferrer">Discover JW Marriott Johor Bahru <span>→</span></a>
+          </article>
+        </div>
+        <div style={{background:"#fff",border:"1px solid #d5c9b3",borderTop:"3px solid #927344",padding:"clamp(1.3rem,3vw,2.4rem)"}}>
+          <p className="eyebrow">Malaysia My Second Home · Forest City</p>
+          <h2>Make Forest City your second home.</h2>
+          <p>Explore the dedicated renewable ten-year MM2H programme, waterfront apartments and golf residences. The current fixed-deposit requirement starts at US$32,000 for applicants aged 50 and above, or US$65,000 for ages 21–49. A qualifying developer-direct home purchase and other programme conditions apply.</p>
+          <p>PF EuroAsia can help you compare homes, plan your inspection visit and connect with licensed local MM2H specialists.</p>
+          <div className={relocationStyles.actions}>
+            <Link className="button button-dark" href="/markets/malaysia/relocation/forest-city">Explore the Forest City MM2H programme <span>→</span></Link>
+            <Link className="button button-gold" href="/asia-gateway/enquire?destination=forest-city">Register your interest <span>→</span></Link>
+          </div>
+          <small>Programme terms and property eligibility are subject to official approval. Regional investment does not guarantee property returns. <a href="https://www.mm2h.gov.my/category/sez" target="_blank" rel="noreferrer">Official MM2H terms</a> · <a href="https://forestcity.com.my/en/policies" target="_blank" rel="noreferrer">Forest City incentives</a>.</small>
+        </div>
+      </div>
+    </section>
+
     <section id="relocation" className={relocationStyles.section}><div className="site-shell">
       <p className="eyebrow">Malaysia My Second Home</p>
       <h2>Where would you live in Malaysia?</h2>
