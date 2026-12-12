@@ -282,7 +282,7 @@ export async function GET(request: NextRequest) {
     const firstAccess = await recordFirstAccess(client.nonce, record);
     if (firstAccess) {
       console.info("verified-brochure-download", record);
-      await sendAccessNotification({
+      try { await sendAccessNotification({
         propertyTitle: property.title,
         propertyReference: property.reference,
         partnerCode: property.listingPartnerCode,
@@ -294,7 +294,7 @@ export async function GET(request: NextRequest) {
         country: String(record.country),
         city: String(record.city),
         maskedIp: String(record.maskedIp),
-      });
+      }); } catch (error) { console.error("brochure-notification-failed", error); }
     }
 
     return new NextResponse(Buffer.from(watermarked), {

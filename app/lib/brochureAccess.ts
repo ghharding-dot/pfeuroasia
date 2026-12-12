@@ -1,4 +1,4 @@
-import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual, createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
 export type BrochureClient = {
   propertyReference: string;
@@ -95,20 +95,36 @@ export function verifyBrochureChallenge(token: string, code: string) {
   return client;
 }
 
-export function createBrochureDownloadToken(client: BrochureClient) {
+export function createBrochureDownloadToken(client: BrochureClient, emailDelivery = false) {
   const now = Date.now();
   const payload: DownloadPayload = {
     ...client,
     type: "brochure-download",
     nonce: randomUUID(),
     issuedAt: now,
-    expiresAt: now + 15 * 60 * 1000,
+    expiresAt: now + (emailDelivery ? 24 * 60 : 15) * 60 * 1000,
   };
+  if (emailDelivery) {
+    const iv = randomBytes(12);
+    const key = createHash("sha256").update(signingSecret()).update("email-brochure-v1").digest();
+    const cipher = createCipheriv("aes-256-gcm", key, iv);
+    const ciphertext = Buffer.concat([cipher.update(JSON.stringify(payload), "utf8"), cipher.final()]);
+    return ["email", iv.toString("base64url"), cipher.getAuthTag().toString("base64url"), ciphertext.toString("base64url")].join(".");
+  }
   return signPayload(payload);
 }
 
 export function verifyBrochureDownloadToken(token: string) {
-  const payload = readPayload<DownloadPayload>(token);
+  let payload: DownloadPayload | null;
+  if (token.startsWith("email.")) {
+    try {
+      const [, iv, tag, data] = token.split(".");
+      const key = createHash("sha256").update(signingSecret()).update("email-brochure-v1").digest();
+      const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(iv, "base64url"));
+      decipher.setAuthTag(Buffer.from(tag, "base64url"));
+      payload = JSON.parse(Buffer.concat([decipher.update(Buffer.from(data, "base64url")), decipher.final()]).toString("utf8"));
+    } catch { return null; }
+  } else { payload = readPayload<DownloadPayload>(token); }
   if (!payload || payload.type !== "brochure-download" || payload.expiresAt < Date.now()) return null;
   return payload;
 }
