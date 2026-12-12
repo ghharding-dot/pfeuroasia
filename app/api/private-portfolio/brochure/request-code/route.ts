@@ -1,7 +1,7 @@
 import { WEBSITE_REPLY_TO } from "../../../../lib/emailConfig";
-import { randomInt } from "node:crypto";
+
 import { NextRequest, NextResponse } from "next/server";
-import { createBrochureChallenge } from "../../../../lib/brochureAccess";
+import { createBrochureDownloadToken } from "../../../../lib/brochureAccess";
 import { findPublishedPrivateProperty } from "../../../../lib/privatePropertyLookup";
 
 function clean(value: unknown, maxLength = 320) {
@@ -26,6 +26,9 @@ export async function POST(request: NextRequest) {
   const telephone = clean(body.telephone, 120);
   const consent = body.consent === true;
 
+  if (clean(body.companyWebsite) || !telephone) {
+    return NextResponse.json({ error: "Please enter your telephone number." }, { status: 400 });
+  }
   if (!propertyReference) {
     console.warn("brochure-verification-rejected", { reason: "missing-property-reference" });
     return NextResponse.json({ error: "The property reference is missing. Please close the window and try again." }, { status: 400 });
@@ -60,65 +63,31 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Email verification is not configured." }, { status: 503 });
   }
 
-  const code = String(randomInt(100000, 1000000));
-  const challenge = createBrochureChallenge(
-    { propertyReference, edition, fullName, email, telephone, consent },
-    code,
-  );
-
+  // Deliver only to the submitted mailbox. Never expose a download token to the browser.
+  const token = createBrochureDownloadToken({ propertyReference, edition, fullName, email, telephone, consent }, true);
+  const url = new URL("/api/private-portfolio/brochure/download", "https://www.pfeuroasia.com");
+  url.searchParams.set("token", token);
   const emailText = [
-    `Dear ${fullName},`,
-    "",
-    `Your verification code for the confidential brochure for ${property.title} is:`,
-    "",
-    code,
-    "",
-    "The code expires in 10 minutes.",
-    "",
-    `Property reference: ${property.reference}`,
-    `Listing collaborator: ${property.listingPartnerName || "Property Facilitators EuroAsia"}`,
-    "",
-    "Once verified, your personalised brochure copy will be watermarked with your email address and the download will be recorded.",
-    "",
+    `Dear ${fullName},`, "",
+    `Your personalised confidential brochure for ${property.title} (${property.reference}) is ready.`, "",
+    "Download your PDF using the secure link below (valid for 24 hours):", url.toString(), "",
     "Property Facilitators EuroAsia",
   ].join("\n");
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: "PF EuroAsia Private Collection <enquiries@pfeuroasia.com>",
-      to: [email],
-      subject: `Your Private Collection verification code — ${property.title}`,
-      text: emailText,
-      reply_to: WEBSITE_REPLY_TO,
-    }),
-  });
-
-  if (!response.ok) {
-    console.error("brochure-verification-email-failed", {
-      status: response.status,
-      response: await response.text(),
-      propertyReference,
-      to: maskedEmail(email),
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: "PF EuroAsia Private Collection <enquiries@pfeuroasia.com>",
+        to: [email],
+        subject: `Your property brochure — ${property.title}`,
+        text: emailText,
+        reply_to: WEBSITE_REPLY_TO,
+      }),
     });
-    return NextResponse.json({ error: "The verification email could not be sent. Please check the address and try again." }, { status: 502 });
+    if (!response.ok) throw new Error("Email provider rejected request");
+    return NextResponse.json({ success: true, maskedEmail: maskedEmail(email) });
+  } catch {
+    return NextResponse.json({ error: "The brochure email could not be sent. Please check the address and try again." }, { status: 502 });
   }
-
-  const accepted = await response.json().catch(() => ({}));
-  console.info("brochure-verification-email-accepted", {
-    resendEmailId: accepted?.id || "unknown",
-    propertyReference,
-    to: maskedEmail(email),
-  });
-
-  return NextResponse.json({
-    success: true,
-    challenge,
-    maskedEmail: maskedEmail(email),
-    expiresInMinutes: 10,
-  });
 }
