@@ -25,7 +25,13 @@ const tickerText = tickerItems.join("   ◆   ");
 function TickerCopy({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <span className="news-ticker-copy" aria-hidden={duplicate || undefined}>
-      {tickerText}
+      <a href="https://www.eerstekamer.nl/nieuws/20261215/senaat_kiest_voor" tabIndex={duplicate ? -1 : undefined}>
+        DUTCH BOX 3: Senate approves reform. 2029 is the target; the start date is not yet fixed.
+      </a>
+      <span aria-hidden="true">{"   ◆   "}</span>
+      <Link href="/markets/malaysia" tabIndex={duplicate ? -1 : undefined}>
+        {tickerText}
+      </Link>
     </span>
   );
 }
@@ -42,10 +48,10 @@ export function Header({
       <div className="news-ticker" role="region" aria-label="Latest PF EuroAsia news and market updates">
         <span className="news-ticker-label">Latest</span>
         <div className="news-ticker-window">
-          <Link className="news-ticker-track" href="/markets/malaysia">
+          <div className="news-ticker-track">
             <TickerCopy />
             <TickerCopy duplicate />
-          </Link>
+          </div>
         </div>
       </div>
 
