@@ -25,7 +25,7 @@ export default async function DestinationPage(props: Props) {
       <p className="eyebrow">{item.setting}</p><h1>Relocating to {item.name}</h1><p>{item.intro}</p>
       <nav className={styles.actions} aria-label="Destination resources"><a href={'/relocation/' + item.slug + '.pdf'} download>Download the information sheet (PDF)</a><Link href={enquiry}>Discuss a move to {item.name}</Link></nav>
       <section><h2>Your MM2H route</h2><p>{item.route}</p><a href={item.sources[0][1]}>Read the ministry’s programme terms</a></section>
-      <section><h2>Plan a first visit</h2><p>{item.visit}</p></section>
+      <section id="plan-a-first-visit" style={{scrollMarginTop:"9rem"}}><h2>Plan a first visit</h2><p>{item.visit}</p></section>
       <section><h2>Property examples</h2><p>Use these examples to plan a shortlist. Ask us for current availability and pricing.</p><div className={styles.grid}>{item.homes.map(([title, detail]) => <div key={title} className={styles.card}><h3>{title}</h3><p>{detail}</p></div>)}</div></section>
       <section><h2>Before you commit</h2><p>{item.check}</p><Link href={enquiry}>Ask PF EuroAsia about {item.name}</Link></section>
       <section><h2>Further reading</h2><ul>{item.sources.slice(1).map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}</ul></section>
