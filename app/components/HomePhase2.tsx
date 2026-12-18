@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ForestCitySpotlightLinks } from "./ForestCitySpotlightLinks";
 import phase2Styles from "../HomePhase2.module.css";
 
 export function HomePhase2() {
@@ -55,7 +56,7 @@ export function HomePhase2() {
               {" "}<Link href="/markets/malaysia/relocation/forest-city">Explore Forest City in Johor <span aria-hidden="true">→</span></Link>
             </p>
           </div>
-          <ul className={phase2Styles.spotlightLinks}>
+          <ForestCitySpotlightLinks>
             <li>
               <Link href="/markets/malaysia#forest-city-singapore">
                 <strong>Changi Airport: about an hour by road</strong>
@@ -81,7 +82,7 @@ export function HomePhase2() {
                 <span>Compare island apartments and mainland golf residences. The resort has two 18-hole championship courses.</span>
               </Link>
             </li>
-          </ul>
+          </ForestCitySpotlightLinks>
         </section>
 
         <div className={`${phase2Styles.gatewayCards} ${phase2Styles.weightedCards}`}>
