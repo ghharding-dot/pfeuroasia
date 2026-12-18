@@ -92,6 +92,7 @@ export const searchGuides: Record<string, SearchGuideData> = {
       { label: "Malaysia Immigration — MM2H", href: "https://www.imi.gov.my/index.php/perkhidmatan-utama/malaysia-rumah-kedua-ku-mm2h/" },
     ],
     related: [
+      { label: "Forest City, Johor: property and the MM2H route", href: "/markets/malaysia/relocation/forest-city" },
       { label: "Malaysia residency options", href: "/guides/malaysia-residency-options" },
       { label: "Malaysia tax residency", href: "/guides/malaysia-tax-residency-for-foreigners" },
       { label: "Malaysia vs Spain living costs", href: "/guides/cost-of-living-malaysia-vs-spain" },

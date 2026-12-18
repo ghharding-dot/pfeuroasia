@@ -173,6 +173,7 @@ export default function Mm2hMalaysiaPage() {
           <div className={styles.sezNote}>
             <strong>SEZ / SFZ detail</strong>
             <p>The fixed deposit is USD 32,000 for applicants aged 50 and above, or USD 65,000 for ages 21–49. The compulsory property purchase is currently tied to Forest City, Johor and the applicable state floor price.</p>
+            <p><Link className="text-link" href="/markets/malaysia/relocation/forest-city">Explore Forest City’s MM2H route and qualifying property options →</Link></p>
           </div>
         </div>
       </section>
