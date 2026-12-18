@@ -59,10 +59,10 @@ export function HomePhase2() {
               </Link>
             </li>
             <li>
-              <a href="https://unifi.com.my/check-coverage">
-                <strong>Check fibre broadband</strong>
-                <span>Compare connectivity before choosing a home. Availability and speeds depend on the exact address.</span>
-              </a>
+              <Link href="/markets/malaysia/relocation/forest-city#plan-a-first-visit">
+                <strong>Plan a Forest City visit</strong>
+                <span>Compare an island apartment and a golf villa, and see what to check on your first trip.</span>
+              </Link>
             </li>
             <li>
               <Link href="/markets/malaysia#forest-city-golf">
