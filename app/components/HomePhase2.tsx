@@ -31,6 +31,48 @@ export function HomePhase2() {
           </div>
         </div>
 
+        <section className={phase2Styles.forestCitySpotlight} aria-labelledby="forest-city-spotlight-heading">
+          <div className={phase2Styles.spotlightIntro}>
+            <div>
+              <p>Johor · Malaysia</p>
+              <h2 id="forest-city-spotlight-heading">Did you know?</h2>
+            </div>
+            <p>
+              Forest City puts Singapore Changi Airport about an hour away by road via the Tuas Second Link,
+              before any delays at the border. It is also a designated Special Financial Zone within the
+              wider Johor–Singapore Special Economic Zone.
+              {" "}<Link href="/markets/malaysia/relocation/forest-city">Explore Forest City in Johor <span aria-hidden="true">→</span></Link>
+            </p>
+          </div>
+          <ul className={phase2Styles.spotlightLinks}>
+            <li>
+              <Link href="/markets/malaysia#forest-city-singapore">
+                <strong>Changi Airport: about an hour by road</strong>
+                <span>Take the Tuas Second Link via western Singapore. Allow extra time for immigration and traffic.</span>
+                <span><b>New rail option:</b> The Johor Bahru–Singapore RTS Link targets February 2027, subject to safety and regulatory approvals. The train ride from Bukit Chagar to Woodlands North will take about five minutes.</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/markets/malaysia/relocation/forest-city">
+                <strong>10-year MM2H pass</strong>
+                <span>A renewable long-stay route for eligible applicants who buy a qualifying home and meet programme rules.</span>
+              </Link>
+            </li>
+            <li>
+              <a href="https://unifi.com.my/check-coverage">
+                <strong>Check fibre broadband</strong>
+                <span>Compare connectivity before choosing a home. Availability and speeds depend on the exact address.</span>
+              </a>
+            </li>
+            <li>
+              <Link href="/markets/malaysia#forest-city-golf">
+                <strong>Waterfront homes and golf</strong>
+                <span>Compare island apartments and mainland golf residences. The resort has two 18-hole championship courses.</span>
+              </Link>
+            </li>
+          </ul>
+        </section>
+
         <div className={`${phase2Styles.gatewayCards} ${phase2Styles.weightedCards}`}>
           <Link
             className={`${phase2Styles.gatewayCard} ${phase2Styles.spainPath}`}

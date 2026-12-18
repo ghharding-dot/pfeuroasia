@@ -117,7 +117,7 @@ export default async function MalaysiaPage() {
         <h2 id="forest-city-heading">Discover Forest City.<br />A new chapter for southern Malaysia.</h2>
         <p style={{maxWidth:"52rem"}}>International golf, waterfront homes and two gateways to Singapore. With a dedicated Special Financial Zone, the wider Johor–Singapore Special Economic Zone and new international hospitality investment, Forest City deserves a fresh look as a place to live, retire or establish a Malaysian base.</p>
         <div className={relocationStyles.grid}>
-          <article className={relocationStyles.card}>
+          <article id="forest-city-golf" className={relocationStyles.card} style={{scrollMarginTop:"9rem"}}>
             <figure style={{margin:0}}>
               <div role="img" aria-label="Aerial view of the Jack Nicklaus Legacy Course at Forest City Golf Resort, with sweeping fairways, sand bunkers, waterways and surrounding mangroves" style={{width:"100%",aspectRatio:"3 / 2",backgroundColor:"#e9e5d8",backgroundImage:'url("https://fcgolfresort.com/wp-content/uploads/2019/08/DJI_0128-HDR-1024x682-1.jpg"), url("https://photo.golfasian.com/golf-courses/forest-city-legacy/Forest%20City%20Golf%20Resort%2001.jpg")',backgroundSize:"cover",backgroundPosition:"center",backgroundRepeat:"no-repeat"}} />
               <figcaption style={{fontSize:".72rem",lineHeight:1.4}}>Jack Nicklaus Legacy Course · aerial view of Forest City Golf Resort. Photography: <a href="https://fcgolfresort.com/forest-city-golf-resort-desert-golf-in-malaysias-johor-bahru/" target="_blank" rel="noreferrer">Forest City Golf Resort</a> / <a href="https://www.golfasian.com/golf-courses/malaysia-golf-courses/johor/forest-city-golf-resort-legacy-course/" target="_blank" rel="noreferrer">Golfasian</a>.</figcaption>
@@ -127,7 +127,7 @@ export default async function MalaysiaPage() {
             <p>Two 18-hole courses: the Jack Nicklaus Legacy and Liang Guokun Classic. Discover the five-star golf hotel, clubhouse, driving range, practice facilities and nearby golf villas, separately from the residential island.</p>
             <a href="https://forestcity.com.my/en/golf" target="_blank" rel="noreferrer">Explore the courses and official golf photography <span>→</span></a>
           </article>
-          <article className={relocationStyles.card}>
+          <article id="forest-city-singapore" className={relocationStyles.card} style={{scrollMarginTop:"9rem"}}>
             <figure style={{margin:0}}>
               <div role="img" aria-label="Johor Bahru–Singapore RTS Link connecting Bukit Chagar and Woodlands North" style={{position:"relative",width:"100%",aspectRatio:"3 / 2",overflow:"hidden",background:"#e8e4d7"}}>
                 <svg viewBox="0 0 600 400" aria-hidden="true" style={{display:"block",width:"100%",height:"100%"}}>
