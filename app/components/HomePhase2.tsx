@@ -33,11 +33,22 @@ export function HomePhase2() {
 
         <section className={phase2Styles.forestCitySpotlight} aria-labelledby="forest-city-spotlight-heading">
           <div className={phase2Styles.spotlightIntro}>
-            <div>
-              <p>Johor · Malaysia</p>
-              <h2 id="forest-city-spotlight-heading">Did you know?</h2>
-            </div>
-            <p>
+            <figure className={phase2Styles.spotlightMap}>
+              <div className={phase2Styles.spotlightMapImage}>
+                <img src="/images/forest-city-singapore-satellite.webp" alt="Satellite view with southern Johor to the north, Singapore to the south and Forest City on the Malaysian side of the western strait." width={1600} height={708} loading="lazy" decoding="async" />
+                <div className={phase2Styles.spotlightHeading}>
+                  <p>Johor · Malaysia</p>
+                  <h2 id="forest-city-spotlight-heading">Did you know?</h2>
+                </div>
+                <span className={phase2Styles.spotlightJohor} aria-hidden="true">Southern Johor</span>
+                <span className={phase2Styles.spotlightSingapore} aria-hidden="true">Singapore</span>
+                <span className={phase2Styles.spotlightForestCity} aria-hidden="true"><i />Forest City</span>
+              </div>
+              <figcaption className={phase2Styles.spotlightCredit}>
+                <a href="https://esa-worldcover.org/en/data-access">© ESA WorldCover project 2021</a> · Modified Copernicus Sentinel data (2021), processed by the ESA WorldCover consortium. Cropped and annotated · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+              </figcaption>
+            </figure>
+            <p className={phase2Styles.spotlightCopy}>
               Forest City puts Singapore Changi Airport about an hour away by road via the Tuas Second Link,
               before any delays at the border. It is also a designated Special Financial Zone within the
               wider Johor–Singapore Special Economic Zone.
