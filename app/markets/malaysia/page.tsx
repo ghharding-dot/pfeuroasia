@@ -177,7 +177,7 @@ export default async function MalaysiaPage() {
           <p>PF EuroAsia can help you compare homes, plan your inspection visit and connect with licensed local MM2H specialists.</p>
           <div className={relocationStyles.actions}>
             <Link className="button button-dark" href="/markets/malaysia/relocation/forest-city">Explore the Forest City MM2H programme <span>→</span></Link>
-            <Link className="button button-gold" href="/asia-gateway/enquire?destination=forest-city">Register your interest <span>→</span></Link>
+            <Link className="button button-gold" href="/asia-gateway/enquire?relocation=forest-city">Register your interest <span>→</span></Link>
           </div>
           <small>Programme terms and property eligibility are subject to official approval. Regional investment does not guarantee property returns. <a href="https://www.mm2h.gov.my/category/sez" target="_blank" rel="noreferrer">Official MM2H terms</a> · <a href="https://forestcity.com.my/en/policies" target="_blank" rel="noreferrer">Forest City incentives</a>.</small>
         </div>
