@@ -1,0 +1,26 @@
+.section {
+  padding: clamp(2.75rem, 7vw, 5rem) 0;
+  background: #10120f;
+  border-block: 1px solid #aa814f45;
+  color: #f7f0e2;
+}
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 545px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+.badge {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+.copy h2 { margin: .35rem 0 .6rem; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.12; }
+.copy p:not(:first-child) { margin: 0 0 1.25rem; color: #ddd1bc; }
+.link { max-width: 100%; }
+@media (max-width: 580px) {
+  .inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .badge { width: 140px; }
+}
