@@ -8,6 +8,7 @@ import styles from "./HomePhase2.module.css";
 import { InternationalMoneySupport } from "./components/InternationalMoneySupport";
 import vaultButtonStyles from "./HomeVaultButton.module.css";
 import podcastStyles from "./Podcast.module.css";
+import instagramStyles from "./HomeInstagram.module.css";
 
 export const metadata = createMetadata("homeEn");
 
@@ -79,6 +80,32 @@ export default function Home() {
           <Link className="button button-gold" href="/enquire">
             Begin your enquiry <span>→</span>
           </Link>
+        </div>
+      </section>
+
+      <section className={instagramStyles.section} aria-labelledby="home-instagram-heading">
+        <div className={`site-shell ${instagramStyles.inner}`}>
+          <Image
+            className={instagramStyles.badge}
+            src="/images/pf-euroasia-badge.webp"
+            alt="Property Facilitators EuroAsia gold key badge"
+            width={180}
+            height={180}
+            sizes="(max-width: 580px) 140px, 180px"
+          />
+          <div className={instagramStyles.copy}>
+            <p className="eyebrow">PF EuroAsia on Instagram</p>
+            <h2 id="home-instagram-heading">From the Costa del Sol to Malaysia</h2>
+            <p>Follow us for luxury homes, villa rentals and a closer look at Forest City.</p>
+            <a
+              className={`button button-gold ${instagramStyles.link}`}
+              href="https://www.instagram.com/pfeuroasia/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow @pfeuroasia <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
