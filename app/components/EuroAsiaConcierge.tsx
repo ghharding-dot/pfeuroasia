@@ -81,16 +81,19 @@ export function EuroAsiaConcierge() {
     setQuestion("");setError("");setBusy(true);
     const history=messages.slice(-6);
     setMessages(previous=>[...previous,{role:"user",text:next}]);
+    const controller = new AbortController();
+    let timedOut = false;
+    const timeout = setTimeout(()=>{timedOut=true;controller.abort();},35000);
     try {
-      const response=await fetch("/api/concierge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:journey ? `Visitor interest: ${journeys[journey].title}. Visitor question: ${next}` : next,history:history.map(({role,text})=>({role,text}))}),signal:AbortSignal.timeout(35000)});
+      const response=await fetch("/api/concierge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:journey ? `Visitor interest: ${journeys[journey].title}. Visitor question: ${next}` : next,history:history.map(({role,text})=>({role,text}))}),signal:controller.signal});
       const result=await response.json();
       if (!response.ok || !result.answer) throw new Error(result.error || "Please try again or send your question to our team.");
       setMessages(previous=>[...previous,{role:"assistant",text:result.answer,sources:Array.isArray(result.sources)?result.sources.filter((s:Source)=>s && typeof s.url === "string" && safeLink(s.url)):[]}]);
       return {answer:result.answer as string};
     } catch(cause) {
-      setError(cause instanceof Error && cause.name !== "TimeoutError" ? cause.message : "The assistant took too long to respond. Please try again or contact our team.");
+      setError(!timedOut && cause instanceof Error && cause.name !== "TimeoutError" ? cause.message : "The assistant took too long to respond. Please try again or contact our team.");
       setQuestion(next);
-    } finally {requesting.current=false;setBusy(false);if (window.matchMedia("(pointer: fine)").matches) input.current?.focus();}
+    } finally {clearTimeout(timeout);requesting.current=false;setBusy(false);if (window.matchMedia("(pointer: fine)").matches) input.current?.focus();}
   }
   function startEnquiry() {
     setRequirements((journey ? `Interest: ${journeys[journey].title}\n\n` : "") + messages.map(m=>`${m.role === "user" ? "Visitor" : "AI concierge"}: ${m.text}`).join("\n\n").slice(-4500));
