@@ -9,7 +9,7 @@ type Props = { greeting?: string; history: Message[]; onQuestion: (question: str
 type VoiceResources = {
   peer: RTCPeerConnection; channel: RTCDataChannel; microphone: MediaStream;
   controller: AbortController; timer?: ReturnType<typeof setTimeout>; idle?: ReturnType<typeof setTimeout>;
-  finish?: ReturnType<typeof setTimeout>; ready?: ReturnType<typeof setTimeout>;
+  finish?: ReturnType<typeof setTimeout>; ready?: ReturnType<typeof setTimeout>; disconnect?: ReturnType<typeof setTimeout>;
 };
 
 export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
@@ -18,6 +18,7 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
   const [status, setStatus] = useState("");
   const [heard, setHeard] = useState("");
   const [spoken, setSpoken] = useState("");
+  const [playbackBlocked, setPlaybackBlocked] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const latest = useRef({ greeting, history, onQuestion });
   const resources = useRef<VoiceResources | null>(null);
@@ -35,7 +36,7 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
     resources.current = null;
     if (!r) return;
     r.controller.abort();
-    clearTimeout(r.timer); clearTimeout(r.idle); clearTimeout(r.finish); clearTimeout(r.ready);
+    clearTimeout(r.timer); clearTimeout(r.idle); clearTimeout(r.finish); clearTimeout(r.ready); clearTimeout(r.disconnect);
     r.microphone.getTracks().forEach(track => track.stop());
     r.channel.close(); r.peer.close();
     if (audio.current) { audio.current.pause(); audio.current.srcObject = null; }
@@ -54,6 +55,9 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
     function away() {
       if (document.visibilityState === "hidden") {
         const r = resources.current;
+        // A mobile permission prompt can temporarily hide the page before capture starts.
+        // Once a microphone is acquired, still stop capture immediately when leaving.
+        if (!r) return;
         if (r?.channel.readyState === "open") r.channel.send(JSON.stringify({ type: "session.close" }));
         cleanup(); setState("off"); setStatus("Voice ended when you left this page.");
       }
@@ -70,12 +74,20 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
   async function start() {
     if (resources.current || state !== "off") return;
     const attempt = ++generation.current;
-    setState("connecting"); setStatus("Connecting microphone…"); setHeard(""); setSpoken("");
+    setState("connecting"); setStatus("Connecting microphone…"); setHeard(""); setSpoken(""); setPlaybackBlocked(false);
     let microphone: MediaStream | undefined;
+    let stage = "microphone";
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) throw new Error("This browser does not support voice. Please type your question.");
-      microphone = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      try {
+        microphone = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      } catch (error) {
+        if (!(error instanceof DOMException) || error.name !== "OverconstrainedError") throw error;
+        microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
       if (attempt !== generation.current) { microphone.getTracks().forEach(t => t.stop()); return; }
+      if (document.visibilityState === "hidden") throw new Error("Return to this page and tap Speak to Maya again.");
+      stage = "network"; setStatus("Connecting secure voice session…");
       const peer = new RTCPeerConnection();
       const channel = peer.createDataChannel("oai-events");
       const r: VoiceResources = { peer, channel, microphone, controller: new AbortController() };
@@ -91,16 +103,18 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
       };
       peer.ontrack = event => {
         if (audio.current && resources.current === r) {
-          audio.current.srcObject = new MediaStream([event.track]);
-          void audio.current.play().catch(() => setStatus("Press play below to hear Maya."));
+          audio.current.srcObject = event.streams[0] || new MediaStream([event.track]);
+          void audio.current.play().then(() => { if (resources.current === r) setPlaybackBlocked(false); }).catch(() => { if (resources.current === r) setPlaybackBlocked(true); });
         }
       };
       peer.onconnectionstatechange = () => {
-        if (resources.current === r && ["failed", "disconnected", "closed"].includes(peer.connectionState)) {
-          cleanup(); setState("off"); setStatus("Voice disconnected. You can still type your question.");
-        }
+        if (resources.current !== r) return;
+        clearTimeout(r.disconnect);
+        const disconnected = () => { if (resources.current === r) { cleanup(); setState("off"); setStatus("Voice disconnected. Try switching between Wi-Fi and mobile data, or type your question."); } };
+        if (peer.connectionState === "failed" || peer.connectionState === "closed") disconnected();
+        else if (peer.connectionState === "disconnected") r.disconnect = setTimeout(disconnected, 5000);
       };
-      channel.onclose = () => { if (resources.current === r) { cleanup(); setState("off"); } };
+      channel.onclose = () => { if (resources.current === r) { const wasEnding = Boolean(r.finish); cleanup(); setState("off"); if (!wasEnding) setStatus("Voice connection closed. Please try again or type your question."); } };
       channel.onmessage = async ({ data }) => {
         if (resources.current !== r) return;
         let event;
@@ -159,17 +173,32 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
         peer.addEventListener("icegatheringstatechange", check); check();
       });
       if (resources.current !== r) return;
-      const response = await fetch("/api/concierge/voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sdp: peer.localDescription?.sdp, history: latest.current.history }), signal: AbortSignal.any([r.controller.signal, AbortSignal.timeout(25000)]) });
-      const result = await response.json();
+      stage = "server"; setStatus("Contacting Maya’s voice service…");
+      // AbortSignal.any/timeout are not available in all mobile Safari releases.
+      // A regular controller preserves cancellation and the bounded request timeout.
+      let timedOut = false;
+      const requestTimeout = setTimeout(() => { timedOut = true; r.controller.abort(); }, 25000);
+      let response: Response;
+      let result;
+      try {
+        response = await fetch("/api/concierge/voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sdp: peer.localDescription?.sdp, history: latest.current.history }), signal: r.controller.signal });
+        result = await response.json();
+      } catch (error) {
+        if (timedOut) throw new Error("Maya’s voice service took too long to respond. Please try again.");
+        throw error;
+      } finally { clearTimeout(requestTimeout); }
       if (!response.ok) throw new Error(result.error || "Voice could not connect.");
       if (resources.current !== r) return;
-      r.ready = setTimeout(() => stop("Voice could not connect. Please try typing for now."), 15000);
+      stage = "audio"; setStatus("Voice service connected. Starting audio…");
+      r.ready = setTimeout(() => stop("Voice service connected, but audio did not start. Try switching between Wi-Fi and mobile data, or type your question."), 15000);
       await peer.setRemoteDescription({ type: "answer", sdp: result.transport.sdp });
     } catch (error) {
       microphone?.getTracks().forEach(t => t.stop());
       if (attempt !== generation.current) return;
       cleanup(); setState("off");
-      setStatus(error instanceof DOMException && error.name === "NotAllowedError" ? "Microphone access was not allowed. Enable it in your browser, or type your question." : error instanceof Error ? error.message : "Voice could not connect.");
+      if (stage === "microphone" && error instanceof DOMException && error.name === "NotAllowedError") setStatus("Microphone access was not allowed. In Safari, open Website Settings and set Microphone to Allow.");
+      else if (stage === "microphone" && error instanceof DOMException && error.name === "NotFoundError") setStatus("No microphone was found. Check your device’s microphone, or type your question.");
+      else setStatus(`${stage === "microphone" ? "Microphone" : stage === "network" ? "Voice network" : stage === "server" ? "Voice service" : "Audio connection"}: ${error instanceof Error ? error.message : "Could not connect. Please try again."}`);
     }
   }
 
@@ -180,7 +209,8 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
       {state === "off" ? "Speak to Maya" : state === "connecting" ? "Cancel voice" : state === "ending" ? "Ending voice…" : "End voice"}
     </button>
     <p role="status">{status || "Tap above to start a live voice conversation. You can also type below."}</p>
-    {state !== "off" && <audio ref={audio} autoPlay controls aria-label="Maya, EuroAsia AI voice playback" />}
+    <audio ref={audio} autoPlay controls hidden={state === "off"} aria-label="Maya, EuroAsia AI voice playback" onPlay={() => setPlaybackBlocked(false)} />
+    {state !== "off" && playbackBlocked && <button type="button" onClick={() => { void audio.current?.play().then(() => setPlaybackBlocked(false)).catch(() => setPlaybackBlocked(true)); }}>Play Maya’s audio</button>}
     {state !== "off" && heard && <p><strong>You:</strong> {heard}</p>}
     {state !== "off" && spoken && <p><strong>Maya:</strong> {spoken}</p>}
     <p className={styles.note}>Voice is processed by OpenAI. Sessions end after eight minutes or a quiet minute. <a href="/privacy">Privacy notice</a>.</p>

@@ -12,6 +12,7 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   if (request.headers.get("origin") !== request.nextUrl.origin) {
+    console.info("Concierge voice start rejected: origin");
     return NextResponse.json({ error: "Please start voice on this website." }, { status: 403 });
   }
   if (!enabled()) return NextResponse.json({ error: "Voice is not available yet. You can still type your question." }, { status: 503 });
@@ -21,7 +22,10 @@ export async function POST(request: NextRequest) {
   const ip = createHash("sha256").update(request.headers.get("x-vercel-forwarded-for") || request.headers.get("x-forwarded-for") || "local").digest("hex");
   const bucket = starts.get(ip) || { count: 0, reset: now + 3600000 };
   // Best-effort instance-local limit, not a monthly billing cap.
-  if (bucket.count >= 6 || starts.size >= 10000) return NextResponse.json({ error: "Please type your question for now or try voice again later." }, { status: 429 });
+  if (bucket.count >= 6 || starts.size >= 10000) {
+    console.info("Concierge voice start rejected: rate limit");
+    return NextResponse.json({ error: "Too many recent voice attempts. Please try again later or type your question." }, { status: 429 });
+  }
   let body;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid voice request." }, { status: 400 }); }
   if (typeof body?.sdp !== "string" || !body.sdp.startsWith("v=0") || body.sdp.length > 65000) {
@@ -51,8 +55,10 @@ export async function POST(request: NextRequest) {
     }
     const result = await response.json();
     if (!result.session?.id || !result.transport?.sdp) throw new Error("Invalid session response");
+    console.info("Concierge voice session accepted");
     return NextResponse.json({ session: { id: result.session.id }, transport: { sdp: result.transport.sdp } }, { headers: { "Cache-Control": "no-store" } });
   } catch {
+    console.error("Concierge voice session request failed or timed out");
     return NextResponse.json({ error: "Voice could not connect. Please type your question for now." }, { status: 502 });
   }
 }
