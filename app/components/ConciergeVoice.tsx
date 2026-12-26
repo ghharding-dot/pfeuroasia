@@ -96,6 +96,8 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
       const tasks = new Set<string>();
       let usedThrough = -1;
       let spokenText = "";
+      let sessionStarted = false;
+      let reportedError = false;
       const send = (event: Record<string, unknown>) => { if (resources.current === r && channel.readyState === "open") channel.send(JSON.stringify(event)); };
       const activity = () => {
         clearTimeout(r.idle);
@@ -120,11 +122,20 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
         let event;
         try { event = JSON.parse(data); } catch { return; }
         if (event.type === "session.started") {
+          sessionStarted = true;
           clearTimeout(r.ready); setState("live"); setStatus("Listening — ask your question."); activity();
           r.timer = setTimeout(() => stop("Your eight-minute voice session has ended. You can continue typing or start voice again."), 480000);
-          send({ type: "session.instructions.append", event_id: crypto.randomUUID(), delegation_id: null, content: `Greet the visitor now in English: ${latest.current.greeting || "Hello, I’m Maya, your EuroAsia AI advisor. How can I help you today?"} Then pause and listen.` });
+          // The server provides the greeting in session.input before startup.
         } else if (event.type === "session.closed") { cleanup(); setState("off"); }
-        else if (event.type === "error") { stop("Voice encountered a problem. Please type your question for now."); }
+        else if (event.type === "error") {
+          const code = typeof event.error?.code === "string" && /^[a-z0-9_]{1,80}$/.test(event.error.code) ? event.error.code : "unknown";
+          if (!reportedError) {
+            reportedError = true;
+            // Report only a bounded provider error code, not audio, text or the provider message.
+            void fetch("/api/concierge/voice", { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code,stage:sessionStarted?"active":"startup"}), keepalive:true }).catch(()=>{});
+          }
+          stop(`Voice encountered a problem. Reference: ${code}. You can still type your question.`);
+        }
         else if (event.type === "session.input_transcript.delta" && typeof event.delta === "string") {
           activity(); transcripts.push({ text: event.delta, start: event.start_ms, end: event.end_ms });
           setHeard(transcripts.filter(t => t.end > usedThrough).map(t => t.text).join("").slice(-2000));
@@ -181,7 +192,7 @@ export function ConciergeVoice({ greeting, history, onQuestion }: Props) {
       let response: Response;
       let result;
       try {
-        response = await fetch("/api/concierge/voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sdp: peer.localDescription?.sdp, history: latest.current.history }), signal: r.controller.signal });
+        response = await fetch("/api/concierge/voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sdp: peer.localDescription?.sdp, history: latest.current.history, greeting: latest.current.greeting }), signal: r.controller.signal });
         result = await response.json();
       } catch (error) {
         if (timedOut) throw new Error("Maya’s voice service took too long to respond. Please try again.");
