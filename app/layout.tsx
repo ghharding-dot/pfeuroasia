@@ -7,6 +7,7 @@ import { FloatingHomeButton } from "./components/FloatingHomeButton";
 import { EuroAsiaConcierge } from "./components/EuroAsiaConcierge";
 import { ImageProtection } from "./components/ImageProtection";
 import { ServiceWorkerRegister } from "./components/ServiceWorkerRegister";
+import { malaysiaMobile } from "./lib/contact";
 import "./globals.css";
 import "./premium-buttons.css";
 import "./news-ticker.css";
@@ -118,6 +119,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
+    telephone: malaysiaMobile.international,
     email: "enquiry@pfeuroasia.com",
     availableLanguage: ["English", "Danish", "Chinese", "Arabic", "Spanish"],
   },

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PartnerStrip } from "./PartnerStrip";
 import styles from "./FooterCollaborators.module.css";
 import { TrackedAnchor } from "./TrackedAnchor";
+import { MalaysiaMobileLink } from "./MalaysiaMobileLink";
 
 export function Footer({ hidePartnerStrip = false }: { hidePartnerStrip?: boolean } = {}) {
   const whatsappDigits = "34647026881";
@@ -46,6 +47,7 @@ export function Footer({ hidePartnerStrip = false }: { hidePartnerStrip?: boolea
               87000 FT Labuan, Malaysia
             </p>
             <p>Tel: <a href="tel:+608745179">+60 87 451 79</a></p>
+            <p><MalaysiaMobileLink /></p>
             <p><a href="mailto:enquiry@pfeuroasia.com">enquiry@pfeuroasia.com</a></p>
             {whatsappHref && (
               <p>

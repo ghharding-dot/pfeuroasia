@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MalaysiaMobileLink } from "../components/MalaysiaMobileLink";
 import { ArEnquiry } from "../components/ArEnquiry";
 import styles from "./ArabicHome.module.css";
 
@@ -259,7 +260,7 @@ export default function ArabicHome() {
               <span className="brand-region">EuroAsia</span>
             </span>
           </Link>
-          <p>استشارات عقارية خاصة تربط إسبانيا بالمملكة العربية السعودية وآسيا.</p>
+          <p>استشارات عقارية خاصة تربط إسبانيا بالمملكة العربية السعودية وآسيا.<br /><MalaysiaMobileLink label="هاتف محمول في ماليزيا" /></p>
           <Link className={styles.languageLink} href="/">English version →</Link>
         </div>
       </footer>
