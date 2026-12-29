@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { getPartnerReferral } from "../lib/partner-referrals";
 import { trackEvent } from "../lib/analytics";
+import { MalaysiaMobileLink } from "./MalaysiaMobileLink";
 
 const spainGoals = [
   {
@@ -454,6 +455,7 @@ export function EnquiryFlow({
               : isAsia
               ? "Tell us whether you are considering residency, company setup, a professional partnership, property acquisition or planning a trip to Malaysia. Your enquiry will be handled personally and in confidence."
               : "Share a little about your objectives. Your enquiry will be handled personally and in confidence.")}
+          {isAsia && <><br /><br /><MalaysiaMobileLink /></>}
         </p>
         {preset && (
           <p>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MalaysiaMobileLink } from "../components/MalaysiaMobileLink";
 import styles from "../HomeRegions.module.css";
 import { createMetadata } from "../lib/seo";
 import { DanishHeader } from "./DanishHeader";
@@ -30,6 +31,6 @@ export default function DanishHome() {
     <section className="market-section section-pad"><div className="site-shell market-grid"><div className="market-card image-card"><div className="image-card-label"><p className="eyebrow light">Spanien</p><h3>Særlig adgang til Costa del Sol</h3></div></div><div className="market-copy"><p className="eyebrow">Lokalt markedskendskab</p><h2>Viden bygget gennem årtier – ikke databaser.</h2><p>På de bedste boligmarkeder er de stærkeste muligheder ikke altid offentligt synlige. Vores arbejde bygger på langvarige lokale relationer, direkte markedskendskab og en ærlig vurdering af værdien.</p><ul><li><span>01</span> Søgning på det åbne marked og off-market</li><li><span>02</span> Erhvervsmæssig og juridisk koordinering</li><li><span>03</span> Support gennem hele ejerforløbet</li></ul></div></div></section>
 
     <section className="cta-section"><div className="site-shell cta-inner"><p className="eyebrow light">En fortrolig samtale</p><h2>Fortæl os, hvad du ønsker at opnå.</h2><p>Uanset om du køber, sælger, flytter eller undersøger et strategisk samarbejde, svarer vi personligt og fortroligt.</p><Link className="button button-gold" href="/da/enquire">Start din forespørgsel <span>→</span></Link></div></section>
-    <footer className="zh-footer"><div className="site-shell"><Link className="brand" href="/da"><span className="brand-lockup" aria-hidden="true"><img className="brand-symbol" src="/images/pf-gold-symbol.png" alt=""/><span className="brand-words"><b>Property</b><b>Facilitators</b></span><span className="brand-region">EuroAsia</span></span></Link><p>Uafhængig international ejendomsrådgivning mellem Europa og Asien.</p><Link className="language-link" href="/">English version →</Link></div></footer>
+    <footer className="zh-footer"><div className="site-shell"><Link className="brand" href="/da"><span className="brand-lockup" aria-hidden="true"><img className="brand-symbol" src="/images/pf-gold-symbol.png" alt=""/><span className="brand-words"><b>Property</b><b>Facilitators</b></span><span className="brand-region">EuroAsia</span></span></Link><p>Uafhængig international ejendomsrådgivning mellem Europa og Asien.<br /><MalaysiaMobileLink label="Mobil i Malaysia" /></p><Link className="language-link" href="/">English version →</Link></div></footer>
   </main>;
 }
