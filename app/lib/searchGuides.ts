@@ -8,6 +8,7 @@ export type SearchGuideData = {
   slug: string;
   seoKey: SeoPageKey;
   focus: "malaysia" | "spain";
+  updated?: string;
   eyebrow: string;
   title: string;
   accent: string;
@@ -114,6 +115,7 @@ export const searchGuides: Record<string, SearchGuideData> = {
     slug: "labuan-company-setup-costs",
     seoKey: "labuanCostsEn",
     focus: "malaysia",
+    updated: "30 December 2026",
     eyebrow: "Labuan · Company costs",
     title: "Labuan company setup costs",
     accent: "what the headline fee excludes.",
@@ -123,9 +125,9 @@ export const searchGuides: Record<string, SearchGuideData> = {
     introEyebrow: "Read beyond incorporation",
     introTitle: "The filing fee is only one part of the annual cost.",
     intro: [
-      "Labuan IBFC’s published company guide lists regulatory name-reservation, incorporation and annual fees. Those amounts do not include the cost of engaging a licensed Labuan trust company, which provides the registered office and company-secretarial function.",
+      "The statutory Labuan Companies fee schedule lists name-reservation, incorporation and annual fees. Those amounts do not include the cost of engaging a licensed Labuan trust company, which provides the registered office and company-secretarial function.",
       "A realistic budget can also include KYC, corporate documents, accounting, audit, tax filing, beneficial-ownership work, economic substance, banking support and—where relevant—employment-pass and dependant applications.",
-      "The figures below reproduce the regulatory schedule published in Labuan IBFC’s March 2023 guide. They should be verified against the current LFSA schedule before any instruction or payment.",
+      "The figures below follow the statutory schedule under P.U. (A) 241 (2026), in force from 1 July 2026. Confirm the applicable fees with a licensed Labuan trust company before any instruction or payment.",
     ],
     cardsTitle: "Budget in four layers.",
     cardsIntro: "A useful proposal should distinguish public regulatory charges from professional work and continuing operating obligations.",
@@ -137,15 +139,15 @@ export const searchGuides: Record<string, SearchGuideData> = {
     ],
     comparison: {
       title: "Published regulatory fee snapshot.",
-      intro: "USD amounts below are from the official March 2023 Labuan IBFC company guide and exclude trust-company and other professional charges.",
+      intro: "USD amounts below are from the Third Schedule of the Labuan Companies (Amendment) Regulations 2026, P.U. (A) 241, and exclude trust-company and other professional charges.",
       headers: ["Regulatory item", "Published amount", "Important boundary"],
       rows: [
-        ["Company-name reservation", "USD 15", "Availability and reservation only; not incorporation or professional work."],
-        ["Incorporation below RM50,000 paid-up capital", "USD 300", "Registration fee for a Labuan company in the stated capital band."],
-        ["Incorporation RM50,000–below RM1m", "USD 600", "Higher registration band; verify the paid-up capital used."],
+        ["Company-name reservation", "USD 30", "Availability and reservation only; not incorporation or professional work."],
+        ["Incorporation up to and including RM50,000 paid-up capital", "USD 300", "Registration fee for a Labuan company in the stated capital band."],
+        ["Incorporation over RM50,000 up to and including RM1m", "USD 600", "Higher registration band; verify the paid-up capital used."],
         ["Incorporation above RM1m", "USD 1,500", "Highest band shown in the published guide."],
-        ["Annual Labuan company fee", "USD 800", "Regulatory annual fee; excludes ongoing administration, audit and tax work."],
-        ["Foreign Labuan company", "USD 2,000 registration / USD 1,500 annual", "Applies to registration of a foreign Labuan company, not an ordinary new Labuan company."],
+        ["Annual Labuan company fee", "USD 1,000", "Regulatory annual fee; excludes ongoing administration, audit and tax work."],
+        ["Foreign Labuan company", "USD 2,500 registration / USD 2,500 annual", "Applies to an existing overseas company registered as a foreign Labuan company, not to an ordinary new Labuan company merely because its shareholders are foreign."],
       ],
     },
     stepsTitle: "Ask for a complete written scope.",
@@ -158,7 +160,7 @@ export const searchGuides: Record<string, SearchGuideData> = {
       { title: "Confirm renewal assumptions", text: "Check what is included, what can vary, payment currency, taxes, disbursements and the next annual due date." },
     ],
     sources: [
-      { label: "Labuan IBFC — Guide to Labuan companies and fees", href: "https://www.labuanibfc.com/clients/asset_52E835CC-1342-4701-B6FA-E2CD03AD74B4/contentms/img/publications/brochures/NEW-2023_Labuan-Co.pdf" },
+      { label: "Malaysian Federal Gazette — Labuan Companies (Amendment) Regulations 2026, P.U. (A) 241", href: "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3583818/PUA%20241%20%282026%29.pdf" },
       { label: "Labuan FSA — official portal", href: "https://www.labuanfsa.gov.my/" },
       { label: "HASiL — Labuan entity filing programme", href: "https://www.hasil.gov.my/en/forms/filing-programme-for-documents-specified-under-section-22eb-lbata-1990-through-mitrs/" },
       { label: "PF EuroAsia — coordinated Labuan pathway", href: "https://www.pfeuroasia.com/services/labuan-company-residency" },
@@ -169,8 +171,8 @@ export const searchGuides: Record<string, SearchGuideData> = {
       { label: "Malaysia company formation", href: "/services/malaysia-company-formation" },
     ],
     faqs: [
-      { question: "How much does it cost to incorporate a Labuan company?", answer: "The official guide publishes regulatory incorporation fees by paid-up-capital band, but those figures exclude the licensed trust company and other professional, compliance, substance, audit, tax, banking and immigration costs." },
-      { question: "Is the USD 800 annual fee the complete yearly cost?", answer: "No. It is the annual regulatory fee shown in the published guide. Corporate maintenance, registered office, secretary, accounting, audit, tax and substance costs may also apply." },
+      { question: "How much does it cost to incorporate a Labuan company?", answer: "The statutory fee schedule sets incorporation fees by paid-up share capital at USD 300 (up to RM50,000), USD 600 (over RM50,000 up to RM1 million), or USD 1,500 (over RM1 million). These figures exclude the licensed trust company and other professional, compliance, substance, audit, tax, banking and immigration costs." },
+      { question: "Is the USD 1,000 annual fee the complete yearly cost?", answer: "No. It is the statutory annual fee for an ordinary Labuan company under the 2026 schedule. Corporate maintenance, registered office, secretary, accounting, audit, tax and substance costs may also apply." },
       { question: "Can a cheap Labuan company still qualify for the 3% regime?", answer: "A headline incorporation price does not determine tax treatment. The real activity, classification, substance, audit and compliance conditions must be assessed and maintained." },
       { question: "Does the company cost include a Malaysian work permit?", answer: "Not automatically. Company formation and immigration are separate workstreams. A work-permit assessment, application and dependant work should be scoped and priced independently." },
     ],
@@ -178,7 +180,7 @@ export const searchGuides: Record<string, SearchGuideData> = {
     ctaText: "Describe the business, owners, expected activity and whether residency is required. PF EuroAsia can coordinate a current written scope from an established Labuan specialist.",
     ctaHref: "/asia-gateway/enquire",
     ctaLabel: "Request a cost assessment",
-    disclaimer: "Updated 1 September 2026. Published regulatory figures are drawn from Labuan IBFC’s March 2023 guide and must be reconfirmed before acting. General information only; not legal, tax, accounting, immigration or financial advice. Professional fees and operating costs depend on scope and individual facts.",
+    disclaimer: "Updated 30 December 2026. Statutory figures are drawn from P.U. (A) 241 (2026), in force from 1 July 2026, and must be reconfirmed before acting. General information only; not legal, tax, accounting, immigration or financial advice. Professional fees and operating costs depend on scope and individual facts.",
   },
 
   "malaysia-company-vs-labuan-company": {
