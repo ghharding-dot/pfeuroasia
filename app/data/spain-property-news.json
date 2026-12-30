@@ -3,17 +3,17 @@
   "nextReviewAt": "2027-01-04",
   "items": [
     {
-      "id": "andalucia-itp-budget-proposal-2026-12-18",
-      "category": "Purchase tax · Proposed change",
+      "id": "andalucia-itp-law-2026-12-30",
+      "category": "Purchase tax · Enacted change",
       "location": "Andalucía · Resale property",
-      "date": "2026-12-18",
-      "title": "Andalucía’s proposed ITP reduction awaits a final vote",
-      "summary": "Parliament’s 18 December bulletin records a proposed reduction in Andalucía’s general property-transfer tax rate from 7% to 6.75% for 2027. The final budget debate and vote are scheduled for 21–22 December. As at this review on 21 December, the reduction remains a proposal; publication of the enacted law and its commencement must follow.",
-      "status": "Proposal as at 21 December · Not yet in force",
+      "date": "2026-12-30",
+      "title": "Andalucía’s general resale transfer tax falls to 6.75% on 1 January",
+      "summary": "The 2027 budget law published in the BOJA on 30 December reduces Andalucía’s general property transfer tax (TPO) from 7% to 6.75% for taxable transfers from 1 January 2027. This change concerns the general transfer-tax rate, not VAT on a typical first sale by a developer. Ask your adviser to confirm the transaction’s tax treatment, taxable value and applicable rate.",
+      "status": "Published 30 December 2026 · Effective 1 January 2027",
       "figure": "6.75%",
-      "figureLabel": "Proposed general ITP rate · Current rate 7%",
-      "source": "Parliament of Andalucía · BOPA No. 100 · 18 December 2026",
-      "sourceUrl": "https://www.parlamentodeandalucia.es/webdinamica/portal-web-parlamento/pdf.do?id=208794&tipodoc=bopa"
+      "figureLabel": "General TPO rate from 1 January 2027",
+      "source": "BOJA · Ley 5/2026 · Final provisions five and sixteen",
+      "sourceUrl": "https://www.juntadeandalucia.es/boja/2026/525/1"
     },
     {
       "id": "ecb-rate-decision-2026-12-17",
