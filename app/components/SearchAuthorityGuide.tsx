@@ -55,7 +55,7 @@ export function SearchAuthorityGuide({ guide }: { guide: SearchGuideData }) {
 
       {guide.slug === "buying-property-in-malaysia-as-a-foreigner" && <MalaysiaPropertyGuideDownload />}
 
-      <AuthorityReview focus={guide.focus} />
+      <AuthorityReview focus={guide.focus} updated={guide.updated} />
 
       <section className={styles.intro} id="guide-overview">
         <div className={`site-shell ${styles.introGrid}`}>
